@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Benin – L'Âme de l'Afrique de l'Ouest</title>
+  <meta name="description" content="Découvrez le Bénin : culture, gastronomie, artisanat, vodun et destinations touristiques d'exception. La plateforme touristique immersive du Bénin." />
+  <meta name="keywords" content="Bénin, tourisme, Ouidah, Ganvié, Abomey, Vodun, culture africaine, voyage Bénin" />
+  <meta property="og:title" content="Visit Benin – L'Âme de l'Afrique de l'Ouest" />
+  <meta property="og:description" content="Explorez le Bénin, berceau du Vodun et patrimoine de l'humanité." />
+  <meta property="og:image" content="https://tonsite.com/logo.png">
+  <meta name="twitter:image" content="https://tonsite.com/logo.png">
+  <!-- Fonts -->
+   <link rel="icon" href="favicon.ico">
+   <link rel="icon" type="image/png" href="favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    :root {
+      --bg: #0a0705;
+      --bg2: #100d09;
+      --bg3: #1a1410;
+      --surface: rgba(255,255,255,0.04);
+      --surface-hover: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.08);
+      --border-bright: rgba(255,200,80,0.3);
+      --text: #f0e8d8;
+      --text-muted: rgba(240,232,216,0.55);
+      --text-faint: rgba(240,232,216,0.3);
+      --gold: #D4A843;
+      --gold2: #f0c84a;
+      --red: #C8372D;
+      --red2: #e84a3f;
+      --green: #2D6E3E;
+      --green2: #3da85c;
+      --terracotta: #B5501A;
+      --cream: #f5ead2;
+      --nav-h: 72px;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui: 'Syne', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #faf6ef;
+      --bg2: #f0e8d8;
+      --bg3: #e8dcc8;
+      --surface: rgba(0,0,0,0.04);
+      --surface-hover: rgba(0,0,0,0.07);
+      --border: rgba(0,0,0,0.08);
+      --border-bright: rgba(180,100,20,0.3);
+      --text: #1a1208;
+      --text-muted: rgba(26,18,8,0.6);
+      --text-faint: rgba(26,18,8,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    ::selection { background: var(--gold); color: #000; }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ============================================================
+       LOADER
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #0a0705;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+    }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: loaderReveal 0.8s 0.3s ease forwards;
+    }
+
+    .loader-bar {
+      width: 200px; height: 2px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .loader-bar-inner {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      width: 0;
+      animation: loaderBar 1.8s ease forwards;
+    }
+
+    @keyframes loaderReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes loaderBar {
+      to { width: 100%; }
+    }
+
+    /* ============================================================
+       CURSOR
+    ============================================================ */
+    .cursor {
+      position: fixed; width: 12px; height: 12px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background 0.3s;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      position: fixed; width: 40px; height: 40px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%; pointer-events: none; z-index: 9997;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+      opacity: 0.5;
+    }
+
+    body:hover .cursor, body:hover .cursor-ring { opacity: 1; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(10,7,5,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    [data-theme="light"] nav.scrolled {
+      background: rgba(250,246,239,0.88);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-ui);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.3s, background 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 4px; left: 50%; right: 50%;
+      height: 1.5px; background: var(--gold);
+      transition: left 0.3s, right 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--text); background: var(--surface); }
+    .nav-links a:hover::after { left: 12px; right: 12px; }
+
+    .nav-right {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover { color: var(--gold); border-color: var(--border-bright); }
+
+    .btn-discover {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 100px;
+      background: var(--gold);
+      color: #000;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-discover:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212,168,67,0.4);
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border-radius: 8px;
+      background: none; border: none; color: var(--text);
+    }
+
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: currentColor; border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile Nav */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--bg2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================================================
+       SECTIONS – SHARED
+    ============================================================ */
+    section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* Reveal animations */
+    .reveal { opacity: 0; transform: translateY(40px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      height: 100vh; min-height: 700px;
+      display: flex; align-items: center;
+      position: relative;
+      background: var(--bg);
+    }
+
+    #hero-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, transparent 0%, var(--bg) 70%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 40px;
+      padding-top: var(--nav-h);
+    }
+
+    .hero-flag-stripe {
+      display: flex; gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .stripe {
+      width: 32px; height: 4px; border-radius: 2px;
+    }
+
+    .stripe-green { background: var(--green2); }
+    .stripe-yellow { background: var(--gold2); }
+    .stripe-red { background: var(--red2); }
+
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .hero-title strong {
+      font-weight: 700;
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--terracotta), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, var(--gold), var(--terracotta));
+      color: #fff;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(212,168,67,0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border-bright);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      background: var(--surface);
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(212,168,67,0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ============================================================
+       CULTURE SECTION
+    ============================================================ */
+    #culture {
+      background: var(--bg2);
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+
+    .culture-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .culture-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-bright);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    .culture-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .culture-card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .culture-card.featured .culture-card-img {
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .culture-card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    }
+
+    .culture-card-body {
+      padding: 24px;
+    }
+
+    .culture-card-tag {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .culture-card-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .culture-card.featured .culture-card-title {
+      font-size: 2rem;
+    }
+
+    .culture-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       GASTRO SECTION
+    ============================================================ */
+    #gastronomie {
+      background: var(--bg);
+    }
+
+    .gastro-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .gastro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .food-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      group: true;
+    }
+
+    .food-card-img {
+      width: 100%; height: 260px;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    .food-card:hover .food-card-img { transform: scale(1.08); }
+
+    .food-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .food-card-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .food-card-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    .food-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #000;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    /* ============================================================
+       ARTISANAT
+    ============================================================ */
+    #artisanat {
+      background: var(--bg3);
+    }
+
+    .craft-marquee-wrap {
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+
+    .craft-marquee {
+      display: flex; gap: 16px;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .craft-marquee:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--text-faint);
+      flex-shrink: 0;
+    }
+
+    .marquee-item.accent { color: var(--gold); }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .craft-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .craft-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .craft-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+    .craft-card:hover::before { transform: scaleX(1); }
+
+    .craft-icon {
+      font-size: 2.5rem; margin-bottom: 16px;
+    }
+
+    .craft-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .craft-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       SPORT
+    ============================================================ */
+    #sport {
+      background: var(--bg2);
+    }
+
+    .sport-bento {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 16px;
+    }
+
+    .sport-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .sport-item:first-child { grid-row: 1 / -1; }
+
+    .sport-bg {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    .sport-item:hover .sport-bg { transform: scale(1.06); }
+
+    .sport-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .sport-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .sport-label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-family: var(--font-ui);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       ART & MUSIQUE
+    ============================================================ */
+    #art-musique {
+      background: var(--bg);
+    }
+
+    .art-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .art-visual {
+      position: relative;
+    }
+
+    .art-img-main {
+      width: 100%; height: 480px;
+      border-radius: var(--radius);
+      background-size: cover; background-position: center;
+      position: relative; overflow: hidden;
+    }
+
+    .art-img-float {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 200px; height: 200px;
+      border-radius: var(--radius);
+      background-size: cover; background-position: center;
+      border: 4px solid var(--bg);
+    }
+
+    .art-list {
+      display: flex; flex-direction: column; gap: 16px;
+      margin-top: 32px;
+    }
+
+    .art-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .art-item:hover {
+      border-color: var(--border-bright);
+      background: var(--surface-hover);
+    }
+
+    .art-item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--red), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .art-item-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .art-item-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       VODUN
+    ============================================================ */
+    #vodun {
+      background: var(--bg3);
+      position: relative;
+    }
+
+    #vodun::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(200,55,45,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(45,110,62,0.08) 0%, transparent 50%);
+    }
+
+    .vodun-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .vodun-quote {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .vodun-quote::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--red), var(--gold), var(--green));
+      border-radius: 2px;
+    }
+
+    .vodun-cards {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .vodun-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .vodun-card:hover { border-color: var(--border-bright); }
+
+    .vodun-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-faint);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .vodun-card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .vodun-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       TOURISME
+    ============================================================ */
+    #tourisme {
+      background: var(--bg2);
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .dest-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      height: 340px;
+    }
+
+    .dest-img {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    .dest-card:hover .dest-img { transform: scale(1.08); }
+
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .dest-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(212,168,67,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .dest-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .dest-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    .dest-arrow {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem;
+      transform: rotate(-45deg);
+      transition: var(--transition);
+    }
+
+    .dest-card:hover .dest-arrow {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      transform: rotate(0deg);
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #galerie {
+      background: var(--bg);
+    }
+
+    .gallery-masonry {
+      columns: 3;
+      column-gap: 16px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .gallery-img {
+      width: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    .gallery-zoom-icon {
+      color: #fff; font-size: 2rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9990;
+      background: rgba(0,0,0,0.95);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .lightbox.active { opacity: 1; pointer-events: all; }
+
+    .lightbox-img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .lightbox-close {
+      position: absolute; top: 24px; right: 24px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem;
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact {
+      background: var(--bg2);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      display: flex; flex-direction: column; gap: 24px;
+    }
+
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+    }
+
+    .contact-item-title {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-val {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex; gap: 12px; margin-top: 16px;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--border-bright);
+      color: var(--gold);
+      background: var(--surface-hover);
+    }
+
+    .map-placeholder {
+      height: 200px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .map-placeholder iframe {
+      width: 100%; height: 100%;
+      filter: grayscale(1) invert(0.9) contrast(0.9);
+      border: none;
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .form-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-textarea { height: 120px; resize: vertical; }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: var(--bg2);
+    }
+
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, var(--gold), var(--terracotta));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212,168,67,0.3);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg3);
+      padding: 60px 40px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex; flex-direction: column; gap: 10px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-faint);
+    }
+
+    .footer-flag {
+      display: flex; gap: 4px;
+    }
+
+    .flag-stripe {
+      width: 8px; height: 16px; border-radius: 1px;
+    }
+
+    /* ============================================================
+       GLASSMORPHISM COMPONENTS
+    ============================================================ */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+    }
+
+    /* ============================================================
+       STATS BAND
+    ============================================================ */
+    .stats-band {
+      background: linear-gradient(135deg, var(--red), var(--gold), var(--green));
+      padding: 48px 40px;
+    }
+
+    .stats-band-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       SECTION DIVIDER
+    ============================================================ */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 40px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .culture-card.featured { grid-template-columns: 1fr; }
+      .culture-card.featured .culture-card-img { min-height: 240px; }
+      .gastro-grid { grid-template-columns: repeat(2, 1fr); }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .sport-bento {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .sport-item:first-child { grid-row: auto; grid-column: 1 / -1; }
+      .dest-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .stats-band-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      .section-inner { padding: 72px 20px; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .btn-discover { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 0 20px; padding-top: var(--nav-h); }
+      .hero-title { font-size: clamp(2.4rem, 8vw, 4rem); letter-spacing: -1px; }
+      .culture-grid { grid-template-columns: 1fr; }
+      .culture-card.featured { display: block; }
+      .gastro-header { grid-template-columns: 1fr; gap: 20px; }
+      .gastro-grid { grid-template-columns: 1fr; }
+      .craft-grid { grid-template-columns: 1fr 1fr; }
+      .sport-bento { grid-template-columns: 1fr; }
+      .art-split { grid-template-columns: 1fr; }
+      .art-img-float { display: none; }
+      .vodun-layout { grid-template-columns: 1fr; gap: 40px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 2; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .hero-stats { gap: 24px; }
+      .cursor, .cursor-ring { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-masonry { columns: 1; }
+      .craft-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.8s 2s ease both; }
+    .hero-title { animation: fadeUp 0.8s 2.2s ease both; }
+    .hero-sub { animation: fadeUp 0.8s 2.4s ease both; }
+    .hero-cta { animation: fadeUp 0.8s 2.6s ease both; }
+    .hero-stats { animation: fadeUp 0.8s 2.8s ease both; }
+    .hero-flag-stripe { animation: fadeUp 0.8s 1.8s ease both; }
+
+    /* Noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* Progress bar */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; z-index: 9001;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">VISIT BENIN</div>
+  <div style="font-family:'Outfit',sans-serif;font-size:.75rem;letter-spacing:3px;color:rgba(240,232,216,.35);text-transform:uppercase;">L'Âme de l'Afrique de l'Ouest</div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+</div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#accueil" class="mobile-nav-link">Accueil</a>
+  <a href="#culture" class="mobile-nav-link">Culture</a>
+  <a href="#gastronomie" class="mobile-nav-link">Gastronomie</a>
+  <a href="#artisanat" class="mobile-nav-link">Artisanat</a>
+  <a href="#sport" class="mobile-nav-link">Sport</a>
+  <a href="#art-musique" class="mobile-nav-link">Art & Musique</a>
+  <a href="#vodun" class="mobile-nav-link">Vodun</a>
+  <a href="#tourisme" class="mobile-nav-link">Tourisme</a>
+  <a href="#galerie" class="mobile-nav-link">Galerie</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">
+    <!-- Benin Map SVG Logo -->
+    <img src="ChatGPT Image 26 févr. 2026, 15_20_26.png" alt="logo Benin" width="42" height="42" style="margin-right: 8px;">
+    Visit Benin
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#gastronomie">Gastronomie</a></li>
+    <li><a href="#artisanat">Artisanat</a></li>
+    <li><a href="#sport">Sport</a></li>
+    <li><a href="#art-musique">Art & Musique</a></li>
+    <li><a href="#vodun">Vodun</a></li>
+    <li><a href="#tourisme">Tourisme</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+      <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+    <a href="#contact" class="btn-discover">Planifier</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="accueil">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-flag-stripe">
+      <div class="stripe stripe-green"></div>
+      <div class="stripe stripe-yellow"></div>
+      <div class="stripe stripe-red"></div>
+    </div>
+    <p class="hero-eyebrow">République du Bénin · Afrique de l'Ouest</p>
+    <h1 class="hero-title">
+      Découvrez<br>
+      le <strong>Berceau</strong><br>
+      du Vodun
+    </h1>
+    <p class="hero-sub">
+      Plongez dans un pays où l'histoire ancestrale rencontre la beauté sauvage — des palais royaux d'Abomey aux eaux mystiques de Ganvié.
+    </p>
+    <div class="hero-cta">
+      <a href="#tourisme" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Découvrir
+      </a>
+      <a href="#galerie" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Voir la Galerie
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">12M+</span>
+        <span class="hero-stat-label">Habitants</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">1 UNESCO</span>
+        <span class="hero-stat-label">Patrimoine mondial</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">700km</span>
+        <span class="hero-stat-label">De côtes</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">60+</span>
+        <span class="hero-stat-label">Groupes ethniques</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Stats Band -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">4000+</div>
+      <div class="stat-label">Ans d'histoire</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Zones climatiques</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Sites du patrimoine</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">42</div>
+      <div class="stat-label">Parcs & réserves</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CULTURE
+============================================================ -->
+<section id="culture">
+  <div class="section-inner">
+    <span class="section-tag reveal">Héritage</span>
+    <h2 class="section-title reveal">Une culture<br><em>millénaire</em></h2>
+    <p class="section-subtitle reveal">Du Royaume du Dahomey aux traditions vivantes d'aujourd'hui, le Bénin est un musée à ciel ouvert où chaque pierre raconte une épopée.</p>
+
+    <div class="culture-grid">
+      <!-- Featured -->
+      <div class="culture-card featured reveal">
+        <div class="culture-card-img" style="background-image: url('musee-abomey-benin.jpg.webp'); background-color:#3d2b1f;"></div>
+        <div class="culture-card-body" style="display:flex;flex-direction:column;justify-content:center;">
+          <div class="culture-card-tag">Patrimoine UNESCO</div>
+          <h3 class="culture-card-title">Royaume d'Abomey</h3>
+          <p class="culture-card-desc">Fondé au XVII<sup>e</sup> siècle, le Royaume du Dahomey était l'une des civilisations les plus puissantes d'Afrique de l'Ouest. Ses palais royaux, classés au patrimoine mondial de l'UNESCO, témoignent encore aujourd'hui d'une architecture et d'une organisation politique extraordinaires.</p>
+          <a href="#tourisme" class="btn-outline" style="margin-top:24px;width:fit-content;font-size:0.78rem;padding:12px 24px;">Explorer →</a>
+        </div>
+      </div>
+
+      <div class="culture-card reveal">
+        <div class="culture-card-img" style="background-image: url('The-Mystique-of-1-1250x715.webp'); background-color:#2d3b2d;"></div>
+        <div class="culture-card-body">
+          <div class="culture-card-tag">Traditions</div>
+          <h3 class="culture-card-title">Fêtes & Cérémonies</h3>
+          <p class="culture-card-desc">Les fêtes béninoises — du Gani à la fête du Vodun — sont des célébrations spectaculaires mêlant danses, costumes et rituels ancestraux transmis de génération en génération.</p>
+        </div>
+      </div>
+
+      <div class="culture-card reveal">
+        <div class="culture-card-img" style="background-image: url('Benin_Ouidah_RouteScultpure4-300x225.webp'); background-color:#1a2a35;"></div>
+        <div class="culture-card-body">
+          <div class="culture-card-tag">Histoire</div>
+          <h3 class="culture-card-title">Route de l'Esclave</h3>
+          <p class="culture-card-desc">Ouidah fut le plus grand port négrier de l'Atlantique. La Route de l'Esclave, classée par l'UNESCO, commémore la mémoire de millions d'Africains déportés vers les Amériques.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GASTRONOMIE
+============================================================ -->
+<section id="gastronomie">
+  <div class="section-inner">
+    <div class="gastro-header">
+      <div>
+        <span class="section-tag reveal">Saveurs</span>
+        <h2 class="section-title reveal">La Cuisine<br><em>Béninoise</em></h2>
+      </div>
+      <p class="section-subtitle reveal" style="margin-bottom:0;">Une gastronomie authentique aux saveurs riches et aux recettes transmises depuis des siècles. Chaque plat raconte une histoire, chaque épice est un voyage.</p>
+    </div>
+
+    <div class="gastro-grid">
+      <div class="food-card reveal">
+        <div class="food-card-img" style="background-image:url('pate-de-mais-plat-typique-du-benin.webp'); background-color:#8B4513;"></div>
+        <div class="food-card-overlay">
+          <span class="food-badge">Plat principal</span>
+          <div class="food-card-name">Pâte de Maïs</div>
+          <div class="food-card-desc">La base de la cuisine béninoise, accompagnée de sauce tomate et de poisson fumé</div>
+        </div>
+      </div>
+
+      <div class="food-card reveal">
+        <div class="food-card-img" style="background-image:url('Amiwo.webp'); background-color:#B8860B;"></div>
+        <div class="food-card-overlay">
+          <span class="food-badge">Spécialité</span>
+          <div class="food-card-name">Amiwo</div>
+          <div class="food-card-desc">Pâte de maïs rouge cuisinée avec sauce tomate, une recette colorée aux saveurs profondes</div>
+        </div>
+      </div>
+
+      <div class="food-card reveal">
+        <div class="food-card-img" style="background-image:url('a-la-banane-ivoirienne.webp'); background-color:#8B6914;"></div>
+        <div class="food-card-overlay">
+          <span class="food-badge">Street food</span>
+          <div class="food-card-name">Aloko</div>
+          <div class="food-card-desc">Plantains frits dorés, croustillants à l'extérieur et fondants au cœur</div>
+        </div>
+      </div>
+
+      <div class="food-card reveal">
+        <div class="food-card-img" style="background-image:url('IG-Gassire-Wagashi-2.webp'); background-color:#D2691E;"></div>
+        <div class="food-card-overlay">
+          <span class="food-badge">Fromage local</span>
+          <div class="food-card-name">Wagasi</div>
+          <div class="food-card-desc">Fromage traditionnel de l'Atacora, doux et ferme, préparé par les Peulh</div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" style="grid-column: span 2;">
+        <div class="food-card-img" style="height:240px; background-image:url('image.webp'); background-color:#2c4a3e;"></div>
+        <div class="food-card-overlay">
+          <span class="food-badge">Incontournable</span>
+          <div class="food-card-name">Poisson Braisé</div>
+          <div class="food-card-desc">Poisson frais grillé sur braise, mariné aux épices locales — le plat emblématique des plages de Cotonou</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ARTISANAT
+============================================================ -->
+<section id="artisanat">
+  <div class="section-inner">
+    <div class="craft-marquee-wrap">
+      <div class="craft-marquee">
+        <span class="marquee-item">Tissus</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Sculpture</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Bronze</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Poterie</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Vannerie</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Tissus</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Sculpture</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Bronze</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Poterie</span>
+        <span class="marquee-item accent">✦</span>
+        <span class="marquee-item">Vannerie</span>
+        <span class="marquee-item accent">✦</span>
+      </div>
+    </div>
+
+    <span class="section-tag reveal">Savoir-faire</span>
+    <h2 class="section-title reveal">L'Artisanat<br><em>Béninois</em></h2>
+    <p class="section-subtitle reveal">Des mains habiles transmettent depuis des siècles des techniques ancestrales, donnant vie à des œuvres d'une beauté intemporelle.</p>
+
+    <div class="craft-grid">
+      <div class="craft-card reveal">
+        <div class="craft-icon">🧵</div>
+        <div class="craft-title">Tissus Traditionnels</div>
+        <div class="craft-desc">Le pagne tissé, le kenté et le fon témoignent de la maîtrise des tisserands béninois. Chaque motif géométrique encode une signification culturelle profonde.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🪵</div>
+        <div class="craft-title">Sculpture sur Bois</div>
+        <div class="craft-desc">Masques cérémoniaux, statuettes ancestrales et mobilier sculpté — les sculpteurs d'Abomey perpétuent un art royal vieux de 400 ans.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🔶</div>
+        <div class="craft-title">Art du Bronze</div>
+        <div class="craft-desc">Héritiers des bronziers du Dahomey, les artisans de Bohicon façonnent encore des pièces uniques par fonte à la cire perdue, technique inchangée depuis des siècles.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🏺</div>
+        <div class="craft-title">Poterie & Céramique</div>
+        <div class="craft-desc">La poterie de Djougou et de Natitingou, travaillée sans tour, à la main, est décorée de motifs géométriques hérités des anciennes civilisations bariba.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🧺</div>
+        <div class="craft-title">Vannerie</div>
+        <div class="craft-desc">Paniers tressés, chapeaux et nattes colorées fabriqués à partir de raphia et de rotin — un art populaire présent dans tous les marchés du pays.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🛍️</div>
+        <div class="craft-title">Marchés Locaux</div>
+        <div class="craft-desc">Le Grand Marché de Dantokpa à Cotonou, l'un des plus grands d'Afrique de l'Ouest, est un labyrinthe fascinant de couleurs, odeurs et découvertes artisanales.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">💎</div>
+        <div class="craft-title">Bijouterie</div>
+        <div class="craft-desc">Perles de verre Krobo, colliers en ivoire et parures d'or — la bijouterie béninoise mêle esthétique et symbolisme spirituel fort.</div>
+      </div>
+      <div class="craft-card reveal">
+        <div class="craft-icon">🖼️</div>
+        <div class="craft-title">Appliqués d'Abomey</div>
+        <div class="craft-desc">Tapisseries uniques représentant des scènes historiques royales, classées comme art vivant du patrimoine culturel immatériel par l'UNESCO.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPORT
+============================================================ -->
+<section id="sport">
+  <div class="section-inner">
+    <span class="section-tag reveal">Énergie & Passion</span>
+    <h2 class="section-title reveal">Le Sport<br><em>Béninois</em></h2>
+    <p class="section-subtitle reveal">Une nation qui se bat, qui court, qui s'élève. Le sport béninois porte l'âme d'un peuple fier et combatif.</p>
+
+    <div class="sport-bento">
+      <div class="sport-item reveal">
+        <div class="sport-bg" style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700&q=80');background-color:#1a2a1a;"></div>
+        <div class="sport-overlay">
+          <div class="sport-label">Sport National</div>
+          <div class="sport-name">Football</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+      <div class="sport-item reveal">
+        <div class="sport-bg" style="background-image:url('https://images.unsplash.com/photo-1555597673-b21d5c935865?w=500&q=80');background-color:#2a1a1a;"></div>
+        <div class="sport-overlay">
+          <div class="sport-label">Combat</div>
+          <div class="sport-name">Arts Martiaux</div>
+        </div>
+      </div>
+      <div class="sport-item reveal">
+        <div class="sport-bg" style="background-image:url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&q=80');background-color:#1a2530;"></div>
+        <div class="sport-overlay">
+          <div class="sport-label">Athlétisme</div>
+          <div class="sport-name">Course & Sprint</div>
+        </div>
+      </div>
+      <div class="sport-item reveal">
+        <div class="sport-bg" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80');background-color:#1a1a2a;"></div>
+        <div class="sport-overlay">
+          <div class="sport-label">Basketball</div>
+          <div class="sport-name">Dauphins du Bénin</div>
+        </div>
+      </div>
+      <div class="sport-item reveal">
+        <div class="sport-bg" style="background-image:url('https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&q=80');background-color:#2a1f1a;"></div>
+        <div class="sport-overlay">
+          <div class="sport-label">Natation</div>
+          <div class="sport-name">Sports Nautiques</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ART & MUSIQUE
+============================================================ -->
+<section id="art-musique">
+  <div class="section-inner">
+    <div class="art-split">
+      <div class="art-visual reveal">
+        <div class="art-img-main" style="background-image:url('_images_uploads_gallery_14589-angelique_kidjo-2y3a7177_credit_dannyclinch1_wide-23464db5062f2d462f180bb8d0a1618598e8d04c.webp');background-color:#1a1530;">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,55,45,0.2),rgba(45,110,62,0.2));"></div>
+        </div>
+        <div class="art-img-float" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80');background-color:#251a30;"></div>
+      </div>
+
+      <div>
+        <span class="section-tag reveal">Expression</span>
+        <h2 class="section-title reveal">Art &<br><em>Musique</em></h2>
+        <p class="section-subtitle reveal" style="margin-bottom:0;">Le Bénin vibre aux rythmes ancestraux et aux créations contemporaines. Entre traditions sacrées et avant-garde africaine, l'art béninois conquiert le monde.</p>
+
+        <div class="art-list">
+          <div class="art-item reveal">
+            <div class="art-item-icon">🎭</div>
+            <div>
+              <div class="art-item-title">Zangbéto</div>
+              <div class="art-item-desc">Gardien de la nuit dans la tradition yoruba, le Zangbéto est à la fois danse, masque et entité spirituelle protectrice des communautés.</div>
+            </div>
+          </div>
+          <div class="art-item reveal">
+            <div class="art-item-icon">💃</div>
+            <div>
+              <div class="art-item-title">Danses Traditionnelles</div>
+              <div class="art-item-desc">Chaque ethnie possède ses danses propres — le Sakpata, l'Egun, le Gélédé — inscrites dans les cérémonies sacrées et les célébrations.</div>
+            </div>
+          </div>
+          <div class="art-item reveal">
+            <div class="art-item-icon">🎵</div>
+            <div>
+              <div class="art-item-title">Musique Moderne</div>
+              <div class="art-item-desc">L'Afrobeats béninois, le Coupé-Décalé et le Gweta fusionnent rythmes ancestraux et sonorités contemporaines pour rayonner sur toute l'Afrique.</div>
+            </div>
+          </div>
+          <div class="art-item reveal">
+            <div class="art-item-icon">🖼️</div>
+            <div>
+              <div class="art-item-title">Art Contemporain</div>
+              <div class="art-item-desc">Le Bénin est un pôle majeur de l'art contemporain africain, avec des artistes comme Romuald Hazoumè exposés dans les plus grandes galeries mondiales.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VODUN
+============================================================ -->
+<section id="vodun">
+  <div class="section-inner">
+    <div class="vodun-layout">
+      <div>
+        <span class="section-tag reveal">Spiritualité</span>
+        <h2 class="section-title reveal">Le<br><em>Vodun</em></h2>
+        <p class="vodun-quote reveal">
+          "Le Vodun n'est pas de la magie noire — c'est une philosophie profonde qui unit les vivants, les ancêtres et les forces de la nature."
+        </p>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;" class="reveal">
+          Né sur les côtes du Golfe de Guinée, le Vodun est bien plus qu'une religion — c'est un système de valeurs, de cosmologie et de médecine millénaire. Porté par les captifs vers les Amériques, il a donné naissance au Voodoo haïtien et à la Candomblé brésilienne.
+        </p>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;margin-top:16px;" class="reveal">
+          Au Bénin, le <strong style="color:var(--gold)">10 janvier</strong> est férié national : la Fête du Vodun réunit des milliers de fidèles à Ouidah pour des cérémonies de transe, de musique et d'offrandes aux divinités — les <em>vòdún</em>.
+        </p>
+      </div>
+
+      <div class="vodun-cards">
+        <div class="vodun-card reveal">
+          <div class="vodun-num">01</div>
+          <div>
+            <div class="vodun-card-title">Sakpata — Divinité de la Terre</div>
+            <div class="vodun-card-desc">Maître de la terre et des maladies de peau, Sakpata est l'une des divinités les plus respectées et craintes. Ses serviteurs portent des vêtements blancs et bleus lors des cérémonies.</div>
+          </div>
+        </div>
+        <div class="vodun-card reveal">
+          <div class="vodun-num">02</div>
+          <div>
+            <div class="vodun-card-title">Xevioso — Dieu du Tonnerre</div>
+            <div class="vodun-card-desc">Divinité du feu et de la foudre, Xevioso symbolise la justice divine. Son culte est très répandu chez les Fon et les Ewe de la région côtière.</div>
+          </div>
+        </div>
+        <div class="vodun-card reveal">
+          <div class="vodun-num">03</div>
+          <div>
+            <div class="vodun-card-title">Festival du 10 Janvier</div>
+            <div class="vodun-card-desc">Classé patrimoine culturel immatériel, le Festival Vodun de Ouidah rassemble des pratiquants du monde entier dans une célébration unique de transe et de connexion spirituelle.</div>
+          </div>
+        </div>
+        <div class="vodun-card reveal">
+          <div class="vodun-num">04</div>
+          <div>
+            <div class="vodun-card-title">Le Fa — Oracle Divinatoire</div>
+            <div class="vodun-card-desc">Système de divination universel utilisé pour guider les décisions, le Fa est consulté lors des naissances, mariages et moments importants de la vie communautaire.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOURISME
+============================================================ -->
+<section id="tourisme">
+  <div class="section-inner">
+    <span class="section-tag reveal">Destinations</span>
+    <h2 class="section-title reveal">Explorer<br><em>le Bénin</em></h2>
+    <p class="section-subtitle reveal">Des savanes du Nord aux plages du Golfe de Guinée, le Bénin offre une diversité de paysages et d'expériences qui défient toute attente.</p>
+
+    <div class="dest-grid">
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('memorial-to-slaves-ouidah-benin-africa.webp');background-color:#1a2a3a;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Patrimoine</span>
+          <div class="dest-name">Ouidah</div>
+          <div class="dest-desc">La capitale spirituelle du Vodun et mémoire vivante de la traite négrière. Temples, couvents et la mythique Route de l'Esclave.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('village-on-the-water-ganvie.webp');background-color:#1a3030;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Unique au monde</span>
+          <div class="dest-name">Ganvié</div>
+          <div class="dest-desc">La "Venise de l'Afrique" — village lacustre de 30 000 habitants entièrement bâti sur pilotis au milieu du lac Nokoué.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80');background-color:#1a2a1a;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Faune sauvage</span>
+          <div class="dest-name">Pendjari</div>
+          <div class="dest-desc">Le Parc national de la Pendjari abrite lions, éléphants, hippopotames et buffles dans l'une des dernières zones sauvages d'Afrique de l'Ouest.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('Benin_Ouidah_RouteScultpure2-300x225.webp');background-color:#2a1a1a;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Mémoire & Histoire</span>
+          <div class="dest-name">Route des Esclaves</div>
+          <div class="dest-desc">Tracée depuis la plage de Ouidah jusqu'à la "Porte du Non-Retour", ce chemin de 4 km est un mémorial poignant d'une histoire douloureuse.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80');background-color:#0a1a2a;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Détente</span>
+          <div class="dest-name">Plages du Bénin</div>
+          <div class="dest-desc">De Cotonou à Grand-Popo, les plages atlantiques du Bénin offrent sable doré et couchers de soleil spectaculaires sur le Golfe de Guinée.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-img" style="background-image:url('avis-aux-palais-royaux-dabomey-bénin.webp');background-color:#2a2a1a;"></div>
+        <div class="dest-overlay">
+          <span class="dest-badge">Royauté</span>
+          <div class="dest-name">Palais d'Abomey</div>
+          <div class="dest-desc">Douze rois ont régné ici pendant plus de deux siècles. Le musée historique conserve les trônes royaux, bas-reliefs et objets cérémoniaux.</div>
+        </div>
+        <div class="dest-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERIE
+============================================================ -->
+<section id="galerie">
+  <div class="section-inner">
+    <span class="section-tag reveal">Visuels</span>
+    <h2 class="section-title reveal">Galerie<br><em>Immersive</em></h2>
+    <p class="section-subtitle reveal">Un voyage visuel à travers les couleurs, textures et paysages du Bénin. Cliquez sur une image pour l'explorer en plein écran.</p>
+
+    <div class="gallery-masonry" id="galleryGrid">
+      <!-- Gallery items generated by JS -->
+    </div>
+  </div>
+</section>
+
+    \\  CONTACT  \\\\
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-tag reveal">Nous Contacter</span>
+    <h2 class="section-title reveal">Planifiez<br><em>votre voyage</em></h2>
+    <p class="section-subtitle reveal">Notre équipe de spécialistes est disponible pour vous aider à organiser le voyage au Bénin de vos rêves.</p>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Adresse</div>
+            <div class="contact-item-val">Avenue Grandel AGABANOU, Cotonou<br>République du Bénin</div>
+          </div>
+        </div>
+
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.62 4.84 2 2 0 0 1 3.59 2.63h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.77-.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.66 17"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Téléphone</div>
+            <div class="contact-item-val">+229 43 11 54 00</div>
+          </div>
+        </div>
+
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Email</div>
+            <div class="contact-item-val">info@visitbenin.bj</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-item-title" style="margin-bottom:12px;">Réseaux Sociaux</div>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" title="Twitter / X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-link" title="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-input" name="prenom" placeholder="Votre prénom" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-input" name="nom" placeholder="Votre nom" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" name="email" placeholder="votre@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" class="form-input" name="telephone" placeholder="+229 ..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type de voyage</label>
+          <select class="form-select" name="type_voyage">
+            <option value="">Sélectionnez un type</option>
+            <option>Tourisme culturel</option>
+            <option>Safari & Nature</option>
+            <option>Gastronomie</option>
+            <option>Voyage spirituel (Vodun)</option>
+            <option>Circuit complet</option>
+            <option>Voyage de groupe</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date de départ</label>
+            <input type="date" class="form-input" name="date_depart" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Durée</label>
+            <select class="form-select" name="duree">
+              <option>3-5 jours</option>
+              <option>1 semaine</option>
+              <option>2 semaines</option>
+              <option>1 mois+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Votre message</label>
+          <textarea class="form-textarea" name="message" placeholder="Décrivez votre voyage idéal, vos attentes, vos questions..."></textarea>
+        </div>
+
+        <input type="hidden" id="replyToField" name="reply_to" />
+        <button type="submit" class="btn-submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer le message
+        </button>
+
+        <div id="formSuccess" style="display:none;padding:16px;background:rgba(45,110,62,0.15);border:1px solid var(--green2);border-radius:var(--radius-sm);color:var(--green2);font-size:0.9rem;">
+          ✓ Votre message a été envoyé avec succès ! Notre équipe vous contactera sous 24h.
+        </div>
+        <div id="formError" style="display:none;padding:16px;background:rgba(200,55,45,0.14);border:1px solid var(--red2);border-radius:var(--radius-sm);color:#ffd6d2;font-size:0.9rem;margin-top:12px;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#accueil" class="nav-logo" style="margin-bottom:0;">
+           <img src="ChatGPT Image 26 févr. 2026, 15_20_26.png" alt="logo Benin" width="42" height="42" style="margin-right: 8px;">
+          Visit Benin
+        </a>
+        <p>Votre passerelle vers le Bénin authentique — culture, nature, gastronomie et spiritualité au cœur de l'Afrique de l'Ouest.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Destinations</div>
+        <ul class="footer-links">
+          <li><a href="#tourisme">Ouidah</a></li>
+          <li><a href="#tourisme">Ganvié</a></li>
+          <li><a href="#tourisme">Pendjari</a></li>
+          <li><a href="#tourisme">Abomey</a></li>
+          <li><a href="#tourisme">Grand-Popo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Découvrir</div>
+        <ul class="footer-links">
+          <li><a href="#culture">Culture</a></li>
+          <li><a href="#gastronomie">Gastronomie</a></li>
+          <li><a href="#vodun">Vodun</a></li>
+          <li><a href="#art-musique">Art & Musique</a></li>
+          <li><a href="#artisanat">Artisanat</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Pratique</div>
+        <ul class="footer-links">
+          <li><a href="#contact">Planifier</a></li>
+          <li><a href="#contact">Visas & Infos</a></li>
+          <li><a href="#contact">Partenaires</a></li>
+          <li><a href="#contact">Presse</a></li>
+          <li><a href="#contact">À propos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Visit Benin — Tous droits réservés. Conçu avec ❤️ pour la République du Bénin.</div>
+      <div class="footer-flag">
+        <div class="flag-stripe" style="background:#2D6E3E;"></div>
+        <div class="flag-stripe" style="background:#D4A843;"></div>
+        <div class="flag-stripe" style="background:#C8372D;"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity 0.6s ease';
+    setTimeout(() => { loader.style.display = 'none'; }, 600);
+  }, 2000);
+});
+
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateCursorRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateCursorRing);
+}
+animateCursorRing();
+
+document.querySelectorAll('a, button, .craft-card, .culture-card, .food-card, .dest-card, .sport-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursorRing.style.width = '40px';
+    cursorRing.style.height = '40px';
+  });
+});
+
+// ============================================================
+// PROGRESS BAR
+// ============================================================
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrollTop / docH * 100) + '%';
+});
+
+// ============================================================
+// NAVBAR SCROLL
+// ============================================================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+const themeToggle = document.getElementById('themeToggle');
+const moonIcon = document.getElementById('moonIcon');
+const sunIcon = document.getElementById('sunIcon');
+let isDark = true;
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  moonIcon.style.display = isDark ? 'block' : 'none';
+  sunIcon.style.display = isDark ? 'none' : 'block';
+});
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  const spans = hamburger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    const spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+
+// ============================================================
+// THREE.JS HERO
+// ============================================================
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0, 5);
+
+  // Particles
+  const particleCount = 2000;
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+
+  const colorPalette = [
+    new THREE.Color('#D4A843'),
+    new THREE.Color('#C8372D'),
+    new THREE.Color('#2D6E3E'),
+    new THREE.Color('#f0c84a'),
+    new THREE.Color('#B5501A'),
+  ];
+
+  for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 2 + Math.random() * 3;
+
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = r * Math.cos(phi);
+
+    const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const pMat = new THREE.PointsMaterial({
+    size: 0.025,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.7,
+    sizeAttenuation: true,
+  });
+
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // Globe wireframe
+  const globeGeo = new THREE.SphereGeometry(1.5, 32, 32);
+  const globeMat = new THREE.MeshBasicMaterial({
+    color: 0xD4A843,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08,
+  });
+  const globe = new THREE.Mesh(globeGeo, globeMat);
+  globe.position.set(2.5, 0, -1);
+  scene.add(globe);
+
+  // Inner glowing sphere
+  const innerGeo = new THREE.SphereGeometry(1.3, 32, 32);
+  const innerMat = new THREE.MeshBasicMaterial({
+    color: 0xC8372D,
+    transparent: true,
+    opacity: 0.04,
+  });
+  const innerSphere = new THREE.Mesh(innerGeo, innerMat);
+  innerSphere.position.copy(globe.position);
+  scene.add(innerSphere);
+
+  // Orbit rings
+  for (let i = 0; i < 3; i++) {
+    const ringGeo = new THREE.TorusGeometry(1.6 + i * 0.3, 0.002, 8, 80);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: i === 0 ? 0xC8372D : i === 1 ? 0xD4A843 : 0x2D6E3E,
+      transparent: true,
+      opacity: 0.3,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2 + i * 0.3;
+    ring.position.copy(globe.position);
+    scene.add(ring);
+  }
+
+  // Mouse interaction
+  let mouseXNorm = 0, mouseYNorm = 0;
+  document.addEventListener('mousemove', e => {
+    mouseXNorm = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseYNorm = -(e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.005;
+
+    particles.rotation.y = time * 0.1 + mouseXNorm * 0.1;
+    particles.rotation.x = mouseYNorm * 0.05;
+
+    globe.rotation.y = time * 0.2;
+    globe.rotation.x = time * 0.1;
+    innerSphere.rotation.y = -time * 0.15;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+// ============================================================
+// GSAP SCROLL ANIMATIONS
+// ============================================================
+gsap.registerPlugin(ScrollTrigger);
+
+// Reveal elements
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 40 },
+    {
+      opacity: 1, y: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      }
+    }
+  );
+});
+
+// Stagger culture cards
+gsap.fromTo('.culture-card', 
+  { opacity: 0, y: 50 },
+  {
+    opacity: 1, y: 0,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.culture-grid',
+      start: 'top 80%',
+    }
+  }
+);
+
+// Stagger food cards
+gsap.fromTo('.food-card',
+  { opacity: 0, scale: 0.95 },
+  {
+    opacity: 1, scale: 1,
+    duration: 0.7,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.gastro-grid',
+      start: 'top 80%',
+    }
+  }
+);
+
+// Stagger craft cards
+gsap.fromTo('.craft-card',
+  { opacity: 0, y: 30 },
+  {
+    opacity: 1, y: 0,
+    duration: 0.6,
+    stagger: 0.08,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.craft-grid',
+      start: 'top 80%',
+    }
+  }
+);
+
+// Destinations
+gsap.fromTo('.dest-card',
+  { opacity: 0, y: 40 },
+  {
+    opacity: 1, y: 0,
+    duration: 0.8,
+    stagger: 0.12,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.dest-grid',
+      start: 'top 80%',
+    }
+  }
+);
+
+// Parallax hero
+gsap.to('#hero-canvas', {
+  yPercent: 20,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '#accueil',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: true,
+  }
+});
+
+// Stat counter animation
+gsap.utils.toArray('.stat-num').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    onEnter: () => {
+      el.style.transform = 'scale(1.15)';
+      setTimeout(() => { el.style.transform = ''; el.style.transition = 'transform 0.3s'; }, 200);
+    }
+  });
+});
+
+// ============================================================
+// GALLERY
+// ============================================================
+const galleryImages = [
+  { url: '1769813825312.jpg', h: 320, title: 'Palais d\'Abomey' },
+  { url: '1769813835909.jpg', h: 240, title: 'Ouidah' },
+  { url: '1769904572563.jpg', h: 280, title: 'Nature Bénin' },
+  { url: '1769904589620.jpg', h: 360, title: 'Musique Africaine' },
+  { url: '1769904677670.jpg', h: 260, title: 'Histoires' },
+  { url: 'Benin-Ganhi-Markets-EustacheA-WEB05.webp', h: 300, title: 'Faune Pendjari' },
+  { url: 'benin-december-20-2014-tammari-260nw-783791497.webp', h: 220, title: 'Plage' },
+  { url: 'jad20250320-ja3149-gf-benin-sofitel-cotonou-3.webp', h: 280, title: 'Football' },
+  { url: 'la-place-de-l-etoile.webp', h: 320, title: 'Arts Martiaux' },
+  { url: '20230608_164439_ok-140benin-national-assemblyrendering-facade.webp', h: 240, title: 'Artisanat' },
+  { url: '1769813827547.jpg', h: 300, title: 'Musique' },
+  { url: '1769904652657.jpg', h: 260, title: 'Mémoire' },
+];
+
+const galleryGrid = document.getElementById('galleryGrid');
+galleryImages.forEach((img, i) => {
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
+  item.innerHTML = `
+    <div class="gallery-img" style="height:${img.h}px; background-image:url('${img.url}'); background-color:#1a1a1a;"></div>
+    <div class="gallery-item-overlay">
+      <span class="gallery-zoom-icon">⊕</span>
+    </div>
+  `;
+  item.addEventListener('click', () => openLightbox(img.url, img.title));
+  galleryGrid.appendChild(item);
+});
+
+// Stagger gallery
+gsap.fromTo('.gallery-item',
+  { opacity: 0, y: 30 },
+  {
+    opacity: 1, y: 0,
+    duration: 0.6,
+    stagger: 0.06,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#galleryGrid',
+      start: 'top 85%',
+    }
+  }
+);
+
+// ============================================================
+// LIGHTBOX
+// ============================================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(url, title) {
+  lightboxImg.src = url;
+  lightboxImg.alt = title;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+const EMAILJS_PUBLIC_KEY  = 'IrLg12HnAYjMyBfx4';
+const EMAILJS_SERVICE_ID  = 'service_o3brnyj';
+const EMAILJS_TEMPLATE_ID = 'template_41gabe8';
+
+// Initialisation
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const form        = document.getElementById('contactForm');
+  const btn         = form.querySelector('.btn-submit');
+  const successBox  = document.getElementById('formSuccess');
+  const errorBox    = document.getElementById('formError');
+  const originalHTML = btn.innerHTML;
+
+  // ── Lecture des champs ──
+  const prenom      = form.querySelector('[name="prenom"]').value.trim();
+  const nom         = form.querySelector('[name="nom"]').value.trim();
+  const email       = form.querySelector('[name="email"]').value.trim();
+  const telephone   = form.querySelector('[name="telephone"]').value.trim() || 'Non renseigné';
+  const type_voyage = form.querySelector('[name="type_voyage"]').value || 'Non précisé';
+  const date_depart = form.querySelector('[name="date_depart"]').value || 'Non précisée';
+  const duree       = form.querySelector('[name="duree"]').value;
+  const message     = form.querySelector('[name="message"]').value.trim();
+
+  // ── Debug : affiche les valeurs dans la console ──
+  console.log('📧 EmailJS envoi en cours...');
+  console.log('Service:', EMAILJS_SERVICE_ID);
+  console.log('Template:', EMAILJS_TEMPLATE_ID);
+  console.log('Params:', { prenom, nom, email, telephone, type_voyage, date_depart, duree, message });
+
+  // ── État chargement ──
+  btn.innerHTML     = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Envoi...`;
+  btn.disabled      = true;
+  btn.style.opacity = '0.75';
+  successBox.style.display = 'none';
+  errorBox.style.display   = 'none';
+
+  // ── Envoi avec paramètres explicites ──
+  emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    {
+      prenom,
+      nom,
+      email,
+      telephone,
+      type_voyage,
+      date_depart,
+      duree,
+      message,
+      reply_to: email,
+      from_name: prenom + ' ' + nom,
+    }
+  )
+  .then((res) => {
+    console.log('✅ EmailJS succès:', res.status, res.text);
+    successBox.style.display = 'block';
+    btn.innerHTML     = '✓ Message envoyé !';
+    btn.style.background = 'var(--green2)';
+    btn.style.opacity    = '1';
+    form.reset();
+
+    setTimeout(() => {
+      btn.innerHTML        = originalHTML;
+      btn.style.background = '';
+      btn.disabled         = false;
+      successBox.style.display = 'none';
+    }, 6000);
+  })
+  .catch((err) => {
+    console.error('❌ EmailJS erreur complète:', JSON.stringify(err));
+    const msg = err?.text || err?.message || JSON.stringify(err);
+    errorBox.innerHTML    = `<strong>Erreur ${err?.status || ''}:</strong> ${msg}<br><small>Copiez ce message et contactez le support.</small>`;
+    errorBox.style.display = 'block';
+    btn.innerHTML          = originalHTML;
+    btn.style.opacity      = '1';
+    btn.disabled           = false;
+  });
+}
+
+// ── Sync reply_to avec le champ email en temps réel ──
+const emailInput   = document.querySelector('[name="email"]');
+const replyToField = document.getElementById('replyToField');
+if (emailInput && replyToField) {
+  emailInput.addEventListener('input', () => {
+    replyToField.value = emailInput.value;
+  });
+}
+
+// ============================================================
+// SMOOTH SCROLL
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ============================================================
+// LAZY LOADING IMAGES
+// ============================================================
+if ('IntersectionObserver' in window) {
+  const imgObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const bg = el.getAttribute('data-bg');
+        if (bg) { el.style.backgroundImage = `url('${bg}')`; }
+        imgObserver.unobserve(el);
+      }
+    });
+  }, { rootMargin: '100px' });
+
+  document.querySelectorAll('[data-bg]').forEach(el => imgObserver.observe(el));
+}
+</script>
+</body>
+</html>

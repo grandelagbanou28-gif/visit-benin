@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation du code - Visit Benin</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #222; margin: 28px; line-height: 1.45; }
+    h1, h2, h3 { color: #1f3b2d; margin-bottom: 8px; }
+    h1 { font-size: 28px; border-bottom: 2px solid #d9e5dd; padding-bottom: 8px; }
+    h2 { font-size: 20px; margin-top: 22px; }
+    h3 { font-size: 16px; margin-top: 16px; }
+    p, li { font-size: 12px; }
+    ul { margin-top: 6px; }
+    code { font-family: Consolas, monospace; background: #f3f5f4; padding: 2px 5px; border-radius: 3px; }
+    .box { background: #f8fbf9; border: 1px solid #d9e5dd; border-radius: 6px; padding: 10px 12px; }
+    .small { color: #555; font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #d9e5dd; padding: 8px; font-size: 12px; vertical-align: top; }
+    th { background: #eef5f1; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Documentation du code - Visit Benin</h1>
+  <p class="small">Projet analyse: <code>index.html</code>, <code>contact.php</code>, <code>README</code> (mise a jour: 26 fevrier 2026)</p>
+
+  <h2>1. Vue d'ensemble</h2>
+  <div class="box">
+    <p>Le projet est un site web "one-page" centre sur la promotion touristique du Benin. La logique front-end est principalement dans <code>index.html</code> (HTML/CSS/JS integres), avec deux approches possibles pour le contact:</p>
+    <ul>
+      <li><strong>Front-end EmailJS</strong>: envoi direct depuis le navigateur via <code>emailjs.send(...)</code>.</li>
+      <li><strong>Back-end PHP</strong>: envoi serveur avec <code>mail()</code> dans <code>contact.php</code>.</li>
+    </ul>
+  </div>
+
+  <h2>2. Structure des fichiers</h2>
+  <table>
+    <tr><th>Fichier</th><th>Role</th><th>Points importants</th></tr>
+    <tr>
+      <td><code>index.html</code></td>
+      <td>Page principale complete</td>
+      <td>UI, animations, galerie, formulaire, logique JS, integration EmailJS.</td>
+    </tr>
+    <tr>
+      <td><code>contact.php</code></td>
+      <td>Traitement serveur du formulaire</td>
+      <td>Validation, sanitation, envoi email principal + email de confirmation.</td>
+    </tr>
+    <tr>
+      <td><code>README</code></td>
+      <td>Documentation projet</td>
+      <td>Deploiement et dependances, note sur limites de Vercel pour PHP.</td>
+    </tr>
+  </table>
+
+  <h2>3. Front-end (<code>index.html</code>)</h2>
+  <h3>3.1 Head et dependances</h3>
+  <ul>
+    <li>Fonts Google (Cormorant Garamond, Syne, Outfit).</li>
+    <li>Bibliotheques JS externes: <code>three.js</code>, <code>gsap</code> + <code>ScrollTrigger</code>, <code>lucide</code>.</li>
+    <li>EmailJS browser SDK charge via CDN.</li>
+  </ul>
+
+  <h3>3.2 Design system CSS</h3>
+  <ul>
+    <li>Variables CSS dans <code>:root</code>: couleurs, rayons, typographies.</li>
+    <li>Support theme clair/sombre via <code>[data-theme="light"]</code>.</li>
+    <li>Approche "single file": styles centralises dans la page.</li>
+  </ul>
+
+  <h3>3.3 Sections fonctionnelles</h3>
+  <ul>
+    <li>Hero + effets visuels, animations d'entree et au scroll.</li>
+    <li>Galerie image + lightbox (ouverture/fermeture + touche Echap).</li>
+    <li>Carte OpenStreetMap integree.</li>
+    <li>Formulaire de contact structure avec feedback succes/erreur.</li>
+  </ul>
+
+  <h2>4. Formulaire et envoi EmailJS</h2>
+  <h3>4.1 Champs requis cote HTML</h3>
+  <p>Le JS lit les champs via leurs attributs <code>name</code>. Les noms attendus:</p>
+  <p><code>prenom, nom, email, telephone, type_voyage, date_depart, duree, message</code></p>
+
+  <h3>4.2 Flux de soumission</h3>
+  <ol>
+    <li><code>onsubmit="handleSubmit(event)"</code> intercepte l'envoi.</li>
+    <li>Lecture des valeurs et preparation des parametres.</li>
+    <li>Etat de chargement sur le bouton.</li>
+    <li>Appel <code>emailjs.send(serviceId, templateId, params)</code>.</li>
+    <li>En cas de succes: message visuel + reset du formulaire.</li>
+    <li>En cas d'erreur: affichage detaille dans <code>#formError</code>.</li>
+  </ol>
+
+  <h3>4.3 Configuration utilisee</h3>
+  <ul>
+    <li><code>EMAILJS_PUBLIC_KEY = IrLg12HnAYjMyBfx4</code></li>
+    <li><code>EMAILJS_SERVICE_ID = service_o3brnyj</code></li>
+    <li><code>EMAILJS_TEMPLATE_ID = template_41gabe8</code></li>
+  </ul>
+  <p class="small">Important: en production, preferer des variables d'environnement et non des identifiants en dur.</p>
+
+  <h2>5. Back-end PHP (<code>contact.php</code>)</h2>
+  <h3>5.1 Responsabilites</h3>
+  <ul>
+    <li>Accepte uniquement les requetes <code>POST</code>.</li>
+    <li>Nettoie les donnees (<code>sanitize</code>) et valide l'email.</li>
+    <li>Construit un email texte complet pour l'equipe.</li>
+    <li>Envoie une confirmation automatique au visiteur.</li>
+    <li>Retourne une reponse JSON (<code>success</code> true/false).</li>
+  </ul>
+
+  <h3>5.2 Limite de deploiement</h3>
+  <p>Sur Vercel (mode statique/Node), <code>contact.php</code> ne s'execute pas. Dans ce cas, garder EmailJS ou migrer vers une API serverless.</p>
+
+  <h2>6. Causes frequentes d'echec d'envoi</h2>
+  <table>
+    <tr><th>Symptome</th><th>Cause probable</th><th>Verification</th></tr>
+    <tr>
+      <td>Succes visuel mais aucun email</td>
+      <td>Fonction JS de test qui remplace l'envoi reel</td>
+      <td>Verifier qu'il n'existe qu'une seule <code>handleSubmit</code>.</td>
+    </tr>
+    <tr>
+      <td>Erreur JS au submit</td>
+      <td>Attributs <code>name</code> manquants dans les champs</td>
+      <td>Verifier les <code>name</code> du formulaire.</td>
+    </tr>
+    <tr>
+      <td><code>emailjs is not defined</code></td>
+      <td>SDK EmailJS non charge</td>
+      <td>Verifier la balise script CDN EmailJS dans le <code>&lt;head&gt;</code>.</td>
+    </tr>
+    <tr>
+      <td>Aucun email recu malgre succes API</td>
+      <td>Template/service mal configures ou email destination incorrect</td>
+      <td>Verifier "Email History" dans le dashboard EmailJS.</td>
+    </tr>
+  </table>
+
+  <h2>7. Recommandations techniques</h2>
+  <ul>
+    <li>Separer CSS et JS dans des fichiers dedies pour faciliter la maintenance.</li>
+    <li>Ne garder qu'une strategie d'envoi (EmailJS ou PHP) pour eviter la confusion.</li>
+    <li>Ajouter des logs clients et serveur harmonises (trace ID par soumission).</li>
+    <li>Mettre en place un test fonctionnel minimal du formulaire.</li>
+  </ul>
+
+  <h2>8. Conclusion</h2>
+  <p>Le code est riche visuellement et fonctionnel. La zone la plus sensible reste le formulaire (coherence HTML/JS + configuration EmailJS/PHP). Avec une architecture un peu plus modulee, le projet sera plus simple a faire evoluer.</p>
+</body>
+</html>
